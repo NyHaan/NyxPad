@@ -1,5 +1,5 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:DualSenseApp;assembly=DualSense"
-        Title="DualSense" Width="1060" Height="690" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:DualSenseApp;assembly=NyxPad"
+        Title="NyxPad" Width="1060" Height="690" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
         Background="#19191B" Foreground="#D6D9E4" FontFamily="Bahnschrift, Segoe UI" FontStretch="SemiCondensed" FontSize="15" UseLayoutRounding="True">
   <WindowChrome.WindowChrome><WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
   <Window.Resources>
@@ -82,7 +82,7 @@
       <Path x:Name="Resplandor" Fill="{DynamicResource Halo}"/>
       <Image x:Name="Escena" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top"/>
       <Viewbox x:Name="Plano" Width="440" Margin="0,206,0,0" VerticalAlignment="Top"><Canvas x:Name="Dibujo" Width="640" Height="430"/></Viewbox>
-      <o:Letras Texto="DUALSENSE" Alto="19" Margin="22,9,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="{StaticResource Tinta}"/>
+      <o:Letras Texto="NYXPAD" Alto="19" Margin="22,9,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="{StaticResource Tinta}"/>
       <Grid VerticalAlignment="Bottom" Margin="62,0,62,24" Height="150">
         <StackPanel VerticalAlignment="Bottom">
           <DockPanel>

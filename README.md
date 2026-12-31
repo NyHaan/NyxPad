@@ -1,23 +1,25 @@
-<p align="center"><img src="img/portada.png" alt="La app con el mando dibujado en tres colores" width="100%"></p>
+<p align="center"><img src="img/portada.png" alt="NyxPad: el mando dibujado con la luz en tres colores" width="100%"></p>
 
 <p align="center">
-  <b>Controla tu DualSense desde Windows: luces, latencia, batería, drivers y micrófono.</b><br>
+  <b>Controla tu DualSense de PS5 desde Windows: luces, latencia, batería, drivers y micrófono.</b><br>
   Una sola app, sin instalar nada más.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versión-1.0-e124ff?style=for-the-badge&labelColor=19191b" alt="Versión 1.0">
+  <img src="https://img.shields.io/badge/NyxPad-1.1-e124ff?style=for-the-badge&labelColor=19191b" alt="NyxPad 1.1">
   <img src="https://img.shields.io/badge/Windows-10_y_11-e124ff?style=for-the-badge&labelColor=19191b" alt="Windows 10 y 11">
   <img src="https://img.shields.io/badge/USB_y_Bluetooth-e124ff?style=for-the-badge&labelColor=19191b" alt="USB y Bluetooth">
   <img src="https://img.shields.io/badge/licencia-MIT-e124ff?style=for-the-badge&labelColor=19191b" alt="Licencia MIT">
 </p>
 
 <p align="center">
-  <a href="https://github.com/NyHaan/control-dualsense/releases/latest"><b>Descargar</b></a> ·
+  <a href="https://github.com/NyHaan/NyxPad/releases/latest"><b>Descargar</b></a> ·
   <a href="#qué-hace"><b>Qué hace</b></a> ·
   <a href="#instalar"><b>Instalar</b></a> ·
   <a href="#compilar"><b>Compilar</b></a>
 </p>
+
+NyxPad es una app pequeña para tener el mando a tu gusto en el PC. El nombre viene de Nyx, la diosa griega de la noche.
 
 ## Cómo se ve
 
@@ -52,7 +54,7 @@
 
 ## Instalar
 
-1. Baja `DualSense.exe` de la [última versión](https://github.com/NyHaan/control-dualsense/releases/latest).
+1. Baja `NyxPad.exe` de la [última versión](https://github.com/NyHaan/NyxPad/releases/latest).
 2. Ponlo en una carpeta propia: ahí guarda sus ajustes.
 3. Ábrelo y conecta el mando por cable o por Bluetooth. Para emparejarlo, mantén **Create + PS** hasta que la luz parpadee rápido.
 
@@ -74,7 +76,7 @@ No hace falta instalar nada: usa el compilador que ya trae Windows.
 .\fuente\compilar.cmd
 ```
 
-Deja `DualSense.exe` en la carpeta principal.
+Deja `NyxPad.exe` en la carpeta principal.
 
 | Archivo | Qué contiene |
 |---|---|
@@ -90,4 +92,4 @@ Deja `DualSense.exe` en la carpeta principal.
 
 El código se publica con licencia [MIT](LICENSE). No cubre lo que es de otros: las manos, la rama de espinas, el molde del mando y las letras góticas salen de imágenes de sus autores.
 
-Proyecto personal, sin relación con Sony. DualSense y PlayStation son marcas de Sony Interactive Entertainment.
+NyxPad es un proyecto personal, sin relación con Sony. DualSense y PlayStation son marcas de Sony Interactive Entertainment.

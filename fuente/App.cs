@@ -17,8 +17,8 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-[assembly: AssemblyTitle("DualSense")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyTitle("NyxPad")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 namespace DualSenseApp
 {
@@ -56,7 +56,7 @@ namespace DualSenseApp
             }
             catch (Exception e)
             {
-                MessageBox.Show(e.Message, "DualSense", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(e.Message, "NyxPad", MessageBoxButton.OK, MessageBoxImage.Error);
                 return 1;
             }
         }

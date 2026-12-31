@@ -194,7 +194,7 @@ namespace DualSenseApp
             menuApagar.Enabled = m != null && m.Bluetooth;
             int b = m == null ? -1 : m.Ultima.Bateria;
             string queda = TiempoRestante;
-            bandeja.Text = m == null ? "DualSense: no conectado" : "DualSense" + (b >= 0 ? ": batería " + b + " %" : "") + (queda == "" ? "" : ", " + queda);
+            bandeja.Text = m == null ? "NyxPad: mando no conectado" : "NyxPad" + (b >= 0 ? ": batería " + b + " %" : "") + (queda == "" ? "" : ", " + queda);
             menuMicro.Visible = MicroActivo;
             menuMicro.Checked = silenciado;
             Action<bool> a = Cambio;
@@ -267,7 +267,7 @@ namespace DualSenseApp
                 if (m.Apagar()) return;
                 hilo.BeginInvoke(new Action(delegate
                 {
-                    bandeja.ShowBalloonTip(5000, "DualSense", "No se pudo apagar el mando. Mantén pulsado PS unos 10 segundos.", WF.ToolTipIcon.Warning);
+                    bandeja.ShowBalloonTip(5000, "NyxPad", "No se pudo apagar el mando. Mantén pulsado PS unos 10 segundos.", WF.ToolTipIcon.Warning);
                 }));
             });
         }
@@ -349,7 +349,7 @@ namespace DualSenseApp
                     cambiandoMicro = false;
                     if (!MicroActivo) { if (micro.HaySilenciadosAqui) IntentarMicro(micro.Abrir); return; }
                     if (alternar && (!bien || estado == null))
-                        bandeja.ShowBalloonTip(4000, "DualSense", estado == null && bien ? "Windows no tiene ningún micrófono activo." : "No se pudo cambiar el micrófono.", WF.ToolTipIcon.Warning);
+                        bandeja.ShowBalloonTip(4000, "NyxPad", estado == null && bien ? "Windows no tiene ningún micrófono activo." : "No se pudo cambiar el micrófono.", WF.ToolTipIcon.Warning);
                     bool ahora = bien && estado == true;
                     if (ahora == silenciado) return;
                     silenciado = ahora;
