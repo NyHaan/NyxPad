@@ -1,0 +1,4 @@
+# Programa compilado y ajustes de cada PC (energia-original.ini lleva el identificador del mando)
+*.exe
+ajustes.ini
+energia-original.ini

@@ -1,0 +1,205 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:DualSenseApp;assembly=DualSense"
+        Title="DualSense" Width="1060" Height="690" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#19191B" Foreground="#D6D9E4" FontFamily="Bahnschrift, Segoe UI" FontStretch="SemiCondensed" FontSize="15" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  <Window.Resources>
+    <!-- Un solo papel y una sola tinta. El color del mando (Acento y Halo) es la única nota de color. -->
+    <SolidColorBrush x:Key="Papel" Color="#19191B"/><SolidColorBrush x:Key="Tinta" Color="#C9CDDB"/><SolidColorBrush x:Key="Tenue" Color="#9DA0AE"/><SolidColorBrush x:Key="Linea" Color="#5A5C68"/>
+    <SolidColorBrush x:Key="Acento" Color="#3D7BFF"/><SolidColorBrush x:Key="Halo" Color="Transparent"/>
+    <Style x:Key="Foco"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-4" Stroke="#C9CDDB" StrokeDashArray="2 2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Etiqueta" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Tenue}"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,0,0,7"/></Style>
+    <Style x:Key="Nota" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Tenue}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="14"/><Setter Property="LineHeight" Value="19"/></Style>
+    <Style x:Key="Cifra" TargetType="TextBlock"><Setter Property="FontStretch" Value="Condensed"/><Setter Property="FontSize" Value="42"/></Style>
+    <Style x:Key="Frase" TargetType="TextBlock"><Setter Property="FontSize" Value="25"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="16,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid><Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{StaticResource Tinta}" BorderThickness="1"/><Border x:Name="i" Margin="3" BorderBrush="{StaticResource Linea}" BorderThickness="1"/>
+          <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="i" Property="BorderBrush" Value="{StaticResource Tinta}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.7"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="{StaticResource Tinta}"/><Setter Property="Foreground" Value="{StaticResource Papel}"/></Style>
+    <Style x:Key="Marco" TargetType="Button">
+      <Setter Property="Width" Value="46"/><Setter Property="Height" Value="34"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/><Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Tinta}"/><Setter Property="Foreground" Value="{StaticResource Papel}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Muestra" TargetType="Button">
+      <Setter Property="Width" Value="42"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Grid Background="Transparent"><Path x:Name="a" Data="M 21,1 L 41,21 L 21,41 L 1,21 Z" Stroke="{StaticResource Linea}"/><Path Data="M 21,7 L 35,21 L 21,35 L 7,21 Z" Fill="{TemplateBinding Background}"/></Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="a" Property="Stroke" Value="{StaticResource Tinta}"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="a" Property="Stroke" Value="{StaticResource Tinta}"/></Trigger><Trigger Property="Tag" Value="si"><Setter TargetName="a" Property="Stroke" Value="{StaticResource Tinta}"/><Setter TargetName="a" Property="StrokeThickness" Value="2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#A0A3B1"/><Setter Property="Cursor" Value="Hand"/><Setter Property="GroupName" Value="nav"/><Setter Property="Margin" Value="0,0,18,0"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent"><ContentPresenter Margin="0,0,0,12"/><Path x:Name="r" VerticalAlignment="Bottom" Stretch="Fill" Height="5" Fill="{StaticResource Tinta}" Data="M 0,3 L 0.38,1.6 L 1,0 L 0.7,2.6 L 0.96,3.4 L 0.3,4.4 L 0.05,5 Z" Visibility="Hidden"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Tinta}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="r" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="#E9EBF3"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Seg" TargetType="Border"><Setter Property="BorderBrush" Value="{StaticResource Linea}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="3"/><Setter Property="HorizontalAlignment" Value="Left"/></Style>
+    <Style x:Key="Op" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" Background="Transparent" Padding="13,5"><ContentPresenter HorizontalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#22C9CDDB"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Tinta}"/><Setter Property="Foreground" Value="{StaticResource Papel}"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#D6D9E4"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <Grid Background="Transparent" MinHeight="36"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <ContentPresenter VerticalAlignment="Center" Margin="0,0,16,0"/>
+          <Grid Grid.Column="1" Width="48" Height="24" VerticalAlignment="Center">
+            <Path x:Name="p" Data="M 8,0.5 L 40,0.5 L 47.5,12 L 40,23.5 L 8,23.5 L 0.5,12 Z" Stroke="{StaticResource Tinta}" Fill="Transparent"/>
+            <Path x:Name="e" Data="M 8,0 L 16,8 L 8,16 L 0,8 Z" Fill="#8D909E" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0"/></Grid></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="p" Property="Fill" Value="{StaticResource Tinta}"/><Setter TargetName="e" Property="Fill" Value="{StaticResource Papel}"/><Setter TargetName="e" Property="HorizontalAlignment" Value="Right"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Mudo" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="Slider">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+        <Grid Height="26" Background="Transparent"><Border Height="10" BorderBrush="{StaticResource Tinta}" BorderThickness="1" Padding="2"><Border Background="{TemplateBinding Background}"/></Border>
+          <Track x:Name="PART_Track"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Mudo}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Mudo}" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+            <Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Path Data="M 9,0 L 18,13 L 9,26 L 0,13 Z" Fill="#E9EBF3" Stroke="#19191B" StrokeThickness="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="460"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Rectangle x:Name="Grano" Grid.ColumnSpan="2" IsHitTestVisible="False"/>
+
+    <!-- El mando, en vivo, saliendo del arco -->
+    <Grid>
+      <Path x:Name="Resplandor" Fill="{DynamicResource Halo}"/>
+      <Image x:Name="Escena" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      <Viewbox x:Name="Plano" Width="440" Margin="0,206,0,0" VerticalAlignment="Top"><Canvas x:Name="Dibujo" Width="640" Height="430"/></Viewbox>
+      <o:Letras Texto="DUALSENSE" Alto="19" Margin="22,9,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="{StaticResource Tinta}"/>
+      <Grid VerticalAlignment="Bottom" Margin="62,0,62,24" Height="150">
+        <StackPanel VerticalAlignment="Bottom">
+          <DockPanel>
+            <Button x:Name="BtnApagar" DockPanel.Dock="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" Visibility="Collapsed" Content="Apagar mando"/>
+            <StackPanel><TextBlock x:Name="Conexion" Foreground="{StaticResource Tenue}" TextWrapping="Wrap"/><TextBlock x:Name="Bateria" Style="{StaticResource Cifra}" FontSize="50" Margin="0,-6,0,0"/></StackPanel>
+          </DockPanel>
+          <UniformGrid x:Name="Barra" Rows="1" Height="20" Margin="-6,2,-6,0"/>
+          <TextBlock x:Name="Tiempo" Foreground="{StaticResource Tenue}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+
+    <!-- Ajustes -->
+    <Grid Grid.Column="1">
+      <Image x:Name="MarcoPanel" Stretch="None" Margin="-44,0,0,0" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Button x:Name="BtnMinimizar" Style="{StaticResource Marco}" Content="&#xE921;" AutomationProperties.Name="Minimizar"/>
+        <Button x:Name="BtnCerrar" Style="{StaticResource Marco}" Content="&#xE8BB;" AutomationProperties.Name="Cerrar"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,80,14,0" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <RadioButton x:Name="NavLuces" Style="{StaticResource Nav}" IsChecked="True" AutomationProperties.Name="Luces"><o:Letras Texto="LUCES" Alto="15.5"/></RadioButton>
+        <RadioButton x:Name="NavLatencia" Style="{StaticResource Nav}" AutomationProperties.Name="Latencia"><o:Letras Texto="LATENCIA" Alto="15.5"/></RadioButton>
+        <RadioButton x:Name="NavDrivers" Style="{StaticResource Nav}" AutomationProperties.Name="Drivers"><o:Letras Texto="DRIVERS" Alto="15.5"/></RadioButton>
+        <RadioButton x:Name="NavPrueba" Style="{StaticResource Nav}" AutomationProperties.Name="Prueba"><o:Letras Texto="PRUEBA" Alto="15.5"/></RadioButton>
+        <RadioButton x:Name="NavOpciones" Style="{StaticResource Nav}" Margin="0" AutomationProperties.Name="Opciones"><o:Letras Texto="OPCIONES" Alto="15.5"/></RadioButton>
+      </StackPanel>
+      <Image x:Name="Filete" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="42,120,0,0"/>
+      <Grid Margin="44,152,58,48">
+
+        <StackPanel x:Name="PagLuces">
+          <Border BorderBrush="{StaticResource Tinta}" BorderThickness="1" Padding="3">
+            <Grid x:Name="Campo" Height="118" Cursor="Cross" Background="Transparent" ClipToBounds="True">
+              <Rectangle><Rectangle.Fill><LinearGradientBrush EndPoint="1,0">
+                <GradientStop Color="#FF0000" Offset="0"/><GradientStop Color="#FFFF00" Offset="0.1667"/><GradientStop Color="#00FF00" Offset="0.3333"/><GradientStop Color="#00FFFF" Offset="0.5"/><GradientStop Color="#0000FF" Offset="0.6667"/><GradientStop Color="#FF00FF" Offset="0.8333"/><GradientStop Color="#FF0000" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+              <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00FFFFFF" Offset="0"/><GradientStop Color="#FFFFFFFF" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+              <Canvas><Path x:Name="Cursor" Data="M 13,1 L 25,13 L 13,25 L 1,13 Z" Stroke="#19191B" StrokeThickness="3" IsHitTestVisible="False"/></Canvas>
+            </Grid>
+          </Border>
+          <WrapPanel x:Name="Muestras" Margin="-1,12,0,10"/>
+          <Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="62"/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
+            <TextBlock Text="Brillo" Foreground="{StaticResource Tenue}" VerticalAlignment="Center"/>
+            <Slider x:Name="Brillo" Grid.Column="1" Minimum="0" Maximum="100" Value="100" IsMoveToPointEnabled="True" AutomationProperties.Name="Brillo"/>
+            <TextBlock x:Name="BrilloTxt" Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <Border Grid.Column="3" BorderBrush="{StaticResource Linea}" BorderThickness="1" Padding="8,6"><TextBox x:Name="Hex" Background="Transparent" BorderThickness="0" Foreground="#D6D9E4" CaretBrush="White" FontSize="15" MaxLength="7" AutomationProperties.Name="Código de color"/></Border>
+          </Grid>
+          <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="24"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Text="Luces de jugador" Style="{StaticResource Etiqueta}"/><Border Style="{StaticResource Seg}"><WrapPanel x:Name="Jugador"/></Border></StackPanel>
+            <StackPanel Grid.Column="2"><TextBlock Text="Su brillo" Style="{StaticResource Etiqueta}"/><Border Style="{StaticResource Seg}"><StackPanel x:Name="BrilloJug" Orientation="Horizontal"/></Border></StackPanel>
+          </Grid>
+          <TextBlock x:Name="MicroTxt" Text="Luz del micrófono" Style="{StaticResource Etiqueta}"/>
+          <Border Style="{StaticResource Seg}"><StackPanel x:Name="Micro" Orientation="Horizontal"/></Border>
+          <CheckBox x:Name="Fijar" Margin="0,10,0,0" Content="Mantener mi color aunque un juego lo cambie"/>
+          <TextBlock x:Name="AvisoSteam" Style="{StaticResource Nota}" FontSize="13" LineHeight="16"/>
+        </StackPanel>
+
+        <StackPanel x:Name="PagLatencia" Visibility="Collapsed">
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock x:Name="LatMedia" Style="{StaticResource Cifra}"/><TextBlock Text="entre cada dato" Style="{StaticResource Etiqueta}"/></StackPanel>
+            <StackPanel Grid.Column="1"><TextBlock x:Name="LatHz" Style="{StaticResource Cifra}"/><TextBlock Text="datos por segundo" Style="{StaticResource Etiqueta}"/></StackPanel>
+            <StackPanel Grid.Column="2"><TextBlock x:Name="LatMax" Style="{StaticResource Cifra}"/><TextBlock Text="peor espera" Style="{StaticResource Etiqueta}"/></StackPanel>
+          </Grid>
+          <TextBlock x:Name="LatVeredicto" TextWrapping="Wrap" Margin="0,4,0,18"/>
+          <o:Letras Texto="AHORRO DE ENERGIA" Alto="17" Margin="0,0,0,12" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <StackPanel x:Name="LatLista"/>
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button x:Name="BtnAhorro" Style="{StaticResource Principal}" Content="Quitar ahorro de energía"/>
+            <Button x:Name="BtnDeshacer" Content="Deshacer" Margin="10,0,0,0"/>
+            <TextBlock x:Name="LatMensaje" Margin="16,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Style="{StaticResource Nota}" Margin="0,14,0,0" Text="Si juegas en una tele, activa su modo juego: suele añadir mucho más retardo que el mando."/>
+        </StackPanel>
+
+        <DockPanel x:Name="PagDrivers" Visibility="Collapsed">
+          <TextBlock DockPanel.Dock="Top" x:Name="DrvResumen" Style="{StaticResource Frase}" Margin="0,0,0,18"/>
+          <StackPanel DockPanel.Dock="Bottom">
+            <TextBlock x:Name="DrvMensaje" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <WrapPanel>
+              <Button x:Name="BtnComprobar" Style="{StaticResource Principal}" Content="Comprobar" Margin="0,0,10,10"/>
+              <Button x:Name="BtnReparar" Content="Reinstalar drivers" Margin="0,0,10,10"/>
+              <Button x:Name="BtnFirmware" Content="Actualizar firmware (Sony)" Margin="0,0,0,10"/>
+            </WrapPanel>
+          </StackPanel>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,0,12"><StackPanel x:Name="DrvLista"/></ScrollViewer>
+        </DockPanel>
+
+        <StackPanel x:Name="PagPrueba" Visibility="Collapsed">
+          <o:Letras Texto="STICKS Y GATILLOS" Alto="17" Margin="0,-6,0,10" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <Grid Height="140"><Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+            <Grid HorizontalAlignment="Left" Width="44"><Border BorderBrush="{StaticResource Linea}" BorderThickness="1" Margin="8,0,8,22" Padding="3"><Rectangle x:Name="BarL2" Fill="{DynamicResource Acento}" VerticalAlignment="Bottom" Height="0"/></Border><TextBlock x:Name="TxtL2" Foreground="{StaticResource Tenue}" FontSize="13" VerticalAlignment="Bottom" HorizontalAlignment="Center"/></Grid>
+            <Canvas x:Name="DialL" Grid.Column="1" Width="140" Height="140"/>
+            <Canvas x:Name="DialR" Grid.Column="2" Width="140" Height="140"/>
+            <Grid Grid.Column="3" HorizontalAlignment="Right" Width="44"><Border BorderBrush="{StaticResource Linea}" BorderThickness="1" Margin="8,0,8,22" Padding="3"><Rectangle x:Name="BarR2" Fill="{DynamicResource Acento}" VerticalAlignment="Bottom" Height="0"/></Border><TextBlock x:Name="TxtR2" Foreground="{StaticResource Tenue}" FontSize="13" VerticalAlignment="Bottom" HorizontalAlignment="Center"/></Grid>
+          </Grid>
+          <TextBlock x:Name="Sticks" Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,8,0,0" MinHeight="34"/>
+          <DockPanel Margin="0,14,0,8"><TextBlock x:Name="Cuenta" DockPanel.Dock="Right" Foreground="{StaticResource Tenue}" VerticalAlignment="Bottom"/><o:Letras Texto="BOTONES" Alto="17" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/></DockPanel>
+          <WrapPanel x:Name="Lista" Margin="0,0,-6,0"/>
+          <DockPanel Margin="0,14,0,0">
+            <Button x:Name="BtnRepetir" DockPanel.Dock="Right" Content="Empezar de nuevo"/>
+            <TextBlock Text="Vibración" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <Button x:Name="BtnFuerte" Style="{StaticResource Principal}" Content="Fuerte" Margin="0,0,10,0"/>
+            <Button x:Name="BtnSuave" Content="Suave" HorizontalAlignment="Left"/>
+          </DockPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="PagOpciones" Visibility="Collapsed">
+          <o:Letras Texto="BATERÍA" Alto="19" Margin="0,-6,0,10" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <DockPanel Margin="0,0,0,4"><Border DockPanel.Dock="Right" Style="{StaticResource Seg}"><StackPanel x:Name="Apagado" Orientation="Horizontal"/></Border><TextBlock Text="Apagar el mando si está quieto" VerticalAlignment="Center"/></DockPanel>
+          <CheckBox x:Name="Avisar" Content="Parpadear en rojo con batería baja"/>
+          <CheckBox x:Name="Ahorro" Content="Bajar las luces con menos del 30 %"/>
+          <o:Letras Texto="MICRÓFONO" Alto="19" Margin="0,18,0,6" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <CheckBox x:Name="Silencio" Content="Silenciarme con el botón del mando"/>
+          <TextBlock Style="{StaticResource Nota}" Margin="0,0,64,0" Text="Silencia el micro en todos los programas. Luz encendida: no te oyen. Al desactivarlo o salir de la app, el micro se abre."/>
+          <o:Letras Texto="LA APP" Alto="19" Margin="0,18,0,6" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <CheckBox x:Name="Inicio" Content="Abrir con Windows y poner mi color al conectar"/>
+          <CheckBox x:Name="Bandeja" Content="Al cerrar, seguir junto al reloj"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
